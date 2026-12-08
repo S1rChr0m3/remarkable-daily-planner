@@ -1,3 +1,7 @@
+# Nur der Hinweis, das diese Arbeit von mir nur angepasst wurde
+
+Dies ist ein Fork vom Original-Repository. Dummerweise hätte ich es gerne auf Deutsch, weshalb ich diesen Fork ins Leben gerufen habe. Die Original-Readme bleibt soweit wie möglich erhalten.
+
 # Daily Calendar Generator for reMarkable Paper Pro Move
 
 Generate customizable PDF daily planners optimized for the reMarkable Paper Pro Move. Import events from Google Calendar, Outlook, or any iCal feed to create simple daily schedules.
