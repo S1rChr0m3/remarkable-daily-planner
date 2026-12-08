@@ -4,6 +4,9 @@ from datetime import datetime, timedelta, date
 import pytz
 from dateutil import rrule
 from dateutil.rrule import rrulestr
+import locale
+locale.setlocale(locale.LC_ALL, 'de_DE.UTF-8')
+
 
 class CalendarFetcher:
     def __init__(self, urls, timezone='America/Chicago'):

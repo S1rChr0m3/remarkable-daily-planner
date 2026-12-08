@@ -3,6 +3,8 @@ from reportlab.lib.units import inch
 from reportlab.lib.colors import black, grey, HexColor, lightgrey
 from reportlab.lib.pagesizes import letter
 from datetime import datetime, timedelta, date
+import locale
+locale.setlocale(locale.LC_ALL, "de_DE.UTF-8")
 
 class PDFGenerator:
     def __init__(self):
@@ -105,12 +107,13 @@ class PDFGenerator:
         # Draw hourly time slots (start_hour through end_hour, inclusive)
         for hour in range(start_hour, end_hour + 1):
             # Format time (without :00)
-            if hour < 12:
-                time_str = f"{hour} AM" if hour > 0 else "12 AM"
-            elif hour == 12:
-                time_str = "12 PM"
-            else:
-                time_str = f"{hour-12} PM"
+            #if hour < 12:
+            #    time_str = f"{hour} AM" if hour > 0 else "12 AM"
+            #elif hour == 12:
+            #    time_str = "12 PM"
+            #else:
+            #    time_str = f"{hour-12} PM"
+            time_str = f"{hour}"
 
             # Draw time label with bold font and more padding above
             c.setFont("Helvetica-Bold", 9)
