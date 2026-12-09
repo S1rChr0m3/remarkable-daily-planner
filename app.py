@@ -25,18 +25,18 @@ def generate_calendar():
         timezone = request.form.get('timezone')
 
         if not timezone:
-            return jsonify({'error': 'Timezone information is required. Please ensure JavaScript is enabled.'}), 400
+            return jsonify({'error': 'Zeitzonen-Informationen sind erforderlich. Bitte stelle sicher, das JavaScript aktiviert ist..'}), 400
 
         # validate inputs
         if not ical_urls:
-            return jsonify({'error': 'Please provide at least one iCal URL'}), 400
+            return jsonify({'error': 'Bitte stelle mindestens eine iCAL-URL bereit.'}), 400
 
         # validate time range (8-12 hours)
         duration = end_hour - start_hour
         if duration < 8:
-            return jsonify({'error': 'Time range must be at least 8 hours'}), 400
+            return jsonify({'error': 'Zeitfenster muss mindestens 8 Stunden sein'}), 400
         if duration > 12:
-            return jsonify({'error': 'Time range cannot exceed 12 hours'}), 400
+            return jsonify({'error': 'Zeitfenster kann 12 Stunden nicht überschreiten'}), 400
 
         # parse start date or default to next Monday
         if start_date_str:
@@ -56,7 +56,7 @@ def generate_calendar():
 
         # validate date range
         if end_date < start_date:
-            return jsonify({'error': 'End date must be on or after start date'}), 400
+            return jsonify({'error': 'End-Datum muss gleich oder größer als das Startdatum sein'}), 400
 
         # fetch calendar events with timezone
         fetcher = CalendarFetcher(ical_urls, timezone)
@@ -90,7 +90,7 @@ def generate_calendar():
             raise e
 
     except Exception as e:
-        return jsonify({'error': 'An error occurred generating the calendar'}), 500
+        return jsonify({'error': 'Ein Fehler ist bei der Kalendergenerierung aufgetreten'}), 500
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)
