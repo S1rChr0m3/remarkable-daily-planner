@@ -69,7 +69,7 @@ def generate_calendar():
             filename = f"{start_date.month}-{start_date.day}.pdf"
         else:
             # date range: month-day to month-day
-            filename = f"{start_date.month}-{start_date.day}-to-{end_date.month}-{end_date.day}.pdf"
+            filename = f"{start_date.day}-{start_date.month}-to-{end_date.day}-{end_date.month}.pdf"
         output_path = os.path.join('output', filename)
         os.makedirs('output', exist_ok=True)
 
